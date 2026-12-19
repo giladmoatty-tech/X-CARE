@@ -2,8 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>x-CARE | הערכת חובש</title>
+    <!-- iOS Home Screen Icon (White bg + X-CARE logo) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="x-CARE">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23ffffff'/%3E%3Ctext x='90' y='100' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='32' letter-spacing='1'%3E%3Ctspan fill='%230f172a'%3EX%3C/tspan%3E%3Ctspan fill='%23dc2626'%3E-%3C/tspan%3E%3Ctspan fill='%230f172a'%3ECARE%3C/tspan%3E%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,65 +25,112 @@
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.06em;
         }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Dark Mode Support (Neutral Dark Gray + High Contrast Status Colors) */
+        body.dark-mode { background-color: #121212 !important; color: #f4f4f5 !important; }
+        body.dark-mode header { background-color: rgba(24, 24, 27, 0.96) !important; border-color: #3f3f46 !important; }
+        body.dark-mode nav { background-color: rgba(30, 30, 34, 0.96) !important; border-color: #3f3f46 !important; }
+        body.dark-mode .bg-white { background-color: #1e1e22 !important; }
+        body.dark-mode .bg-slate-50 { background-color: #121212 !important; }
+        body.dark-mode .bg-slate-100 { background-color: #27272a !important; }
+        body.dark-mode .bg-slate-200 { background-color: #3f3f46 !important; }
+        body.dark-mode .border-slate-200, body.dark-mode .border-slate-300 { border-color: #3f3f46 !important; }
+        body.dark-mode .text-slate-900 { color: #f4f4f5 !important; }
+        body.dark-mode .text-slate-800, body.dark-mode .text-slate-700 { color: #e4e4e7 !important; }
+        body.dark-mode .text-slate-600, body.dark-mode .text-slate-500 { color: #a1a1aa !important; }
+        body.dark-mode #bottom-progress-wrap { background-color: rgba(28, 28, 32, 0.96) !important; border-color: #3f3f46 !important; }
+        body.dark-mode .bg-emerald-50\/40 { background-color: rgba(22, 101, 52, 0.25) !important; }
+        body.dark-mode .bg-amber-50\/50 { background-color: rgba(146, 64, 14, 0.25) !important; }
+        body.dark-mode .bg-red-50\/40 { background-color: rgba(153, 27, 27, 0.25) !important; }
+
+        /* Brighter, high-contrast colors for Done / Partial / Fail in Dark Mode */
+        body.dark-mode .text-emerald-700 { color: #4ade80 !important; }
+        body.dark-mode .border-emerald-200 { border-color: #166534 !important; }
+        body.dark-mode .text-amber-700 { color: #fbbf24 !important; }
+        body.dark-mode .border-amber-200 { border-color: #92400e !important; }
+        body.dark-mode .text-red-700 { color: #f87171 !important; }
+        body.dark-mode .border-red-200 { border-color: #991b1b !important; }
+
+        /* Dark Mode: Inactive Stage Buttons & Summary Button */
+        body.dark-mode #stage-tabs button.stage-btn-inactive {
+            background-color: #1e1e22 !important;
         }
-        .animate-toast { animation: fadeIn 0.2s ease-out; }
+        body.dark-mode #stage-tabs button.stage-btn-inactive.stage-X {
+            color: #f87171 !important;
+            border-color: #7f1d1d !important;
+        }
+        body.dark-mode #stage-tabs button.stage-btn-inactive.stage-C {
+            color: #fb923c !important;
+            border-color: #7c2d12 !important;
+        }
+        body.dark-mode #stage-tabs button.stage-btn-inactive.stage-A {
+            color: #facc15 !important;
+            border-color: #713f12 !important;
+        }
+        body.dark-mode #stage-tabs button.stage-btn-inactive.stage-R {
+            color: #2dd4bf !important;
+            border-color: #115e59 !important;
+        }
+        body.dark-mode #stage-tabs button.stage-btn-inactive.stage-E {
+            color: #a3b87a !important;
+            border-color: #3f5023 !important;
+        }
+        body.dark-mode #stage-tabs button.summary-tab-btn {
+            background-color: #f4f4f5 !important;
+            color: #121212 !important;
+            border-color: #f4f4f5 !important;
+        }
+        body.dark-mode #partial-reasons-list button {
+            background-color: #27272a !important;
+            color: #fbbf24 !important;
+            border-color: #92400e !important;
+        }
+        body.dark-mode #partial-reasons-list button:hover {
+            background-color: #3f3f46 !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- ==================== TOAST BANNER (DARK/GRAY) ==================== -->
     <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
 
-    <!-- ==================== STICKY HEADER ==================== -->
+    <!-- ==================== STICKY HEADER (SINGLE COMPACT ROW) ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-4xl mx-auto px-2.5 pt-2 pb-1.5">
-            <!-- Row 1: Logo & Main Timer -->
-            <div class="flex items-center justify-between gap-2">
-                <!-- Stylized X-CARE Logo (Black X and CARE, Red Dash) -->
-                <div class="flex items-center shrink-0 select-none" dir="ltr">
-                    <span class="text-xl sm:text-2xl font-black tracking-widest text-slate-900">X</span>
-                    <span class="text-xl sm:text-2xl font-black text-red-600 mx-0.5">-</span>
-                    <span class="text-xl sm:text-2xl font-black tracking-widest text-slate-900">CARE</span>
-                </div>
-
-                <!-- Main Timer Controls -->
-                <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1 shrink-0">
-                    <button id="btn-main-toggle" onclick="toggleMainTimer()" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition shadow-sm" title="התחל / השהה טיימר">
-                        <svg id="icon-main-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <svg id="icon-main-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                    </button>
-                    <div class="flex items-baseline timer-digits px-1" dir="ltr">
-                        <span id="main-timer-sec" class="text-xl sm:text-2xl font-black text-slate-900 leading-none">00:00</span>
-                        <span id="main-timer-ms" class="text-[11px] font-bold text-slate-500 ml-0.5">.00</span>
-                    </div>
-                    <button onclick="confirmReset()" class="w-7 h-7 rounded-lg bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 flex items-center justify-center transition" title="איפוס לתרגיל חדש">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                    </button>
-                </div>
+        <div class="max-w-4xl mx-auto px-2.5 py-2 flex items-center justify-between gap-2">
+            <!-- Stylized X-CARE Logo (Black X and CARE, Red Dash) -->
+            <div class="flex items-center shrink-0 select-none" dir="ltr">
+                <span class="text-lg sm:text-2xl font-black tracking-widest text-slate-900">X</span>
+                <span class="text-lg sm:text-2xl font-black text-red-600 mx-0.5">-</span>
+                <span class="text-lg sm:text-2xl font-black tracking-widest text-slate-900">CARE</span>
             </div>
 
-            <!-- Row 2: Utility Buttons -->
-            <div class="mt-1.5 flex items-center justify-between gap-1.5 pt-1 border-t border-slate-200">
-                <div class="text-[11px] font-bold text-slate-500 truncate" id="header-stage-label">שלב X</div>
-                <div class="flex items-center gap-1">
-                    <button onclick="openModal('modal-details')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium text-slate-700 flex items-center gap-1 transition">
-                        <svg class="w-3.5 h-3.5 text-cyan-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>פרטים</span>
-                    </button>
-                    <button onclick="openManageModal()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium text-slate-700 flex items-center gap-1 transition">
-                        <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <span>ניהול</span>
-                    </button>
-                    <button onclick="openHistoryModal()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium text-slate-700 flex items-center gap-1 transition">
-                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>היסטוריה</span>
-                    </button>
+            <!-- Middle Icon Controls: Dark Mode, Manage, History -->
+            <div class="flex items-center gap-1 shrink-0">
+                <button onclick="toggleTheme()" id="btn-theme-toggle" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center transition" title="מצב כהה / בהיר">
+                    <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg id="icon-sun" class="w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                <button onclick="openManageModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-amber-600 flex items-center justify-center transition" title="ניהול">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+                <button onclick="openHistoryModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-emerald-600 flex items-center justify-center transition" title="היסטוריה">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </button>
+            </div>
+
+            <!-- Main Timer Controls -->
+            <div class="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl px-1.5 py-1 shrink-0">
+                <button id="btn-main-toggle" onclick="toggleMainTimer()" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition shadow-sm" title="התחל / השהה טיימר">
+                    <svg id="icon-main-play" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="icon-main-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <div class="flex items-baseline timer-digits px-0.5" dir="ltr">
+                    <span id="main-timer-sec" class="text-lg sm:text-xl font-black text-slate-900 leading-none">00:00</span>
+                    <span id="main-timer-ms" class="text-[10px] font-bold text-slate-500 ml-0.5">.00</span>
                 </div>
+                <button onclick="confirmReset()" class="w-6 h-6 rounded-lg bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 flex items-center justify-center transition" title="איפוס לתרגיל חדש">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
             </div>
         </div>
 
@@ -122,10 +173,10 @@
                     </div>
                 </div>
 
-                <!-- Top 3 Critical Improvements (PHTLS Priority) -->
+                <!-- Top 3 Critical Improvements (X-CARE 2026 Priority) -->
                 <div class="bg-red-50/70 border border-red-200 rounded-xl p-2">
                     <div class="text-[11px] font-black text-red-800 mb-1 flex items-center gap-1">
-                        <span>3 דגשים קריטיים לשיפור (לפי סדר עדיפות PHTLS)</span>
+                        <span>3 דגשים קריטיים לשיפור (לפי סדר עדיפות X-CARE 2026)</span>
                     </div>
                     <ul id="sum-top-improvements" class="space-y-1 text-[11px]"></ul>
                 </div>
@@ -157,47 +208,48 @@
         </section>
     </main>
 
-    <!-- ==================== FIXED BOTTOM PROGRESS BAR ==================== -->
-    <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-1.5 shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
-        <div class="max-w-4xl mx-auto flex items-center gap-3">
-            <div class="flex items-baseline gap-1 shrink-0">
-                <span id="live-score-pct" class="text-base sm:text-lg font-black text-slate-900 leading-none">0%</span>
-                <span id="live-score-pts" class="text-[10px] text-slate-500 font-medium hidden sm:inline">(0/0)</span>
-            </div>
-            <div class="flex-1">
-                <div class="flex justify-between text-[10px] text-slate-500 mb-0.5 leading-none">
-                    <span>התקדמות</span>
-                    <span id="live-eval-count">0/0</span>
+    <!-- ==================== FIXED BOTTOM PROGRESS BAR (iPhone Safe-Area & Compact Width) ==================== -->
+    <div class="fixed bottom-0 inset-x-0 z-30 flex justify-center pointer-events-none px-4" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+        <div id="bottom-progress-wrap" class="pointer-events-auto w-[86%] max-w-md bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl px-3 py-1.5 shadow-md">
+            <div class="flex items-center gap-2.5">
+                <div class="flex items-baseline gap-1 shrink-0">
+                    <span id="live-score-pct" class="text-sm sm:text-base font-black text-slate-900 leading-none">0%</span>
                 </div>
-                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div id="live-progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+                <div class="flex-1">
+                    <div class="flex justify-between text-[9.5px] text-slate-500 mb-0.5 leading-none">
+                        <span>התקדמות</span>
+                        <span id="live-eval-count">0/0</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="live-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background-color: #dc2626;"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== FIXED FLOATING IV TIMER BUTTON (FAB) ==================== -->
-    <div id="iv-fab-container" class="fixed bottom-14 left-3 z-50 flex flex-col items-start gap-1.5">
-        <!-- Gauge color picker circles (shown only while IV timer runs) -->
-        <div id="iv-gauge-picker" class="hidden bg-white border border-slate-200 shadow-lg rounded-full px-2 py-1 flex items-center gap-2">
-            <button onclick="selectIvGauge('green')" id="btn-gauge-green" class="w-6 h-6 rounded-full bg-emerald-500 border-2 border-white shadow ring-1 ring-slate-300 transition" title="ונפלון ירוק (18G)"></button>
-            <button onclick="selectIvGauge('orange')" id="btn-gauge-orange" class="w-6 h-6 rounded-full bg-orange-500 border-2 border-white shadow ring-1 ring-slate-300 transition" title="ונפלון כתום (14G)"></button>
-        </div>
-
-        <button id="iv-fab-btn" onclick="toggleIvTimer()" class="h-11 px-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-lg border border-slate-700 flex items-center gap-1.5 transition">
+    <!-- ==================== FIXED FLOATING IV TIMER BUTTON (HORIZONTAL PICKER) ==================== -->
+    <div id="iv-fab-container" class="fixed left-3 z-50 flex flex-row items-center gap-1.5" style="bottom: calc(3.6rem + env(safe-area-inset-bottom));">
+        <button id="iv-fab-btn" onclick="toggleIvTimer()" class="h-10 px-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-lg border border-slate-700 flex items-center gap-1.5 transition">
             <!-- Venflon Vector Icon -->
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9L8.7 19.3a1 1 0 01-1.4 0L4.7 16.7a1 1 0 010-1.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/>
             </svg>
-            <span id="iv-fab-text" class="text-xs font-black timer-digits hidden" dir="ltr">00:00</span>
+            <span id="iv-fab-text" class="text-[11px] font-black timer-digits hidden" dir="ltr">00:00</span>
             <svg id="iv-fab-play" class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="iv-fab-stop" class="w-3.5 h-3.5 text-red-400 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
         </button>
+
+        <!-- Gauge color picker circles opening sideways next to the button -->
+        <div id="iv-gauge-picker" class="hidden bg-white border border-slate-200 shadow-lg rounded-full px-1.5 py-1 flex items-center gap-1.5">
+            <button onclick="selectIvGauge('green')" id="btn-gauge-green" class="w-7 h-7 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center border-2 border-white shadow ring-1 ring-slate-300 transition" title="ונפלון ירוק 18G">18G</button>
+            <button onclick="selectIvGauge('orange')" id="btn-gauge-orange" class="w-7 h-7 rounded-full bg-orange-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white shadow ring-1 ring-slate-300 transition" title="ונפלון כתום 14G">14G</button>
+        </div>
     </div>
 
-    <!-- ==================== MODAL: PARTIAL REASONS ==================== -->
-    <div id="modal-partial" class="fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeModal('modal-partial')">
-        <div class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl p-4 shadow-2xl border border-slate-200">
+    <!-- ==================== MODAL: PARTIAL REASONS (CENTERED) ==================== -->
+    <div id="modal-partial" class="fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-partial')">
+        <div class="bg-white w-full max-w-md rounded-2xl p-4 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between mb-2">
                 <h3 class="font-black text-slate-900 text-sm">בחר סיבה לביצוע חלקי</h3>
                 <button onclick="closeModal('modal-partial')" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
@@ -263,7 +315,7 @@
 
         const STAGE_COLORS = {
             X: { hex: '#dc2626', active: 'bg-red-600 text-white border-red-600 shadow-sm', inactive: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100', badge: 'bg-red-600 text-white border-red-600', text: 'text-red-700' },
-            C: { hex: '#65a30d', active: 'bg-lime-500 text-white border-lime-500 shadow-sm', inactive: 'bg-lime-50 text-lime-800 border-lime-200 hover:bg-lime-100', badge: 'bg-lime-500 text-white border-lime-500', text: 'text-lime-700' },
+            C: { hex: '#ea580c', active: 'bg-orange-600 text-white border-orange-600 shadow-sm', inactive: 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100', badge: 'bg-orange-600 text-white border-orange-600', text: 'text-orange-700' },
             A: { hex: '#ca8a04', active: 'bg-yellow-500 text-slate-900 border-yellow-500 shadow-sm', inactive: 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100', badge: 'bg-yellow-500 text-slate-900 border-yellow-500', text: 'text-yellow-700' },
             R: { hex: '#0d9488', active: 'bg-teal-600 text-white border-teal-600 shadow-sm', inactive: 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100', badge: 'bg-teal-600 text-white border-teal-600', text: 'text-teal-700' },
             E: { hex: '#556b2f', active: 'bg-[#556b2f] text-white border-[#556b2f] shadow-sm', inactive: 'bg-[#f4f6ee] text-[#3f5023] border-[#c5d1a6] hover:bg-[#e6ecd6]', badge: 'bg-[#556b2f] text-white border-[#556b2f]', text: 'text-[#4a5d23]' }
@@ -295,9 +347,19 @@
                     { id: 'c_1', text: 'עצירת דימום פורץ ווידוא שהדימום אכן נעצר!', weight: 'critical', hasTqTimer: true, reasons: ['המקל לא סובב עד הסוף', 'לא נרשמה שעה', 'לא וודאה עצירת דימום', 'מיקום לא אידיאלי'] },
                     { id: 'c_2', text: 'סריקת דימומים בגב, גפיים ואזורים נסתרים תוך הפיכה!', weight: 'critical', reasons: ['ללא הפיכת פצוע', 'דילוג על גב / גפיים', 'סריקה מהירה מדי'] },
                     { id: 'c_3', text: 'סריקת צוואר, בתי שחי, גב, גפיים, עכוז ומפשעות וטיפול בממצא!', weight: 'critical', reasons: ['דילוג על אזורי מעבר', 'חוסר טיפול בממצא'] },
-                    { id: 'c_4', text: 'הערכת הלם ומעקב.', weight: 'high', reasons: ['לא נבדק דופק / מילוי קפילרי', 'ללא מעקב חוזר'] },
-                    { id: 'c_5', text: 'במידה והפצוע בהלם — השגת גישה ורידית.', weight: 'high', specialOption: 'לא בהלם', reasons: ['קושי בקיבוע', 'בחירת וריד לא מתאים', 'עיכוב מיותר'] },
-                    { id: 'c_6', text: 'בדיקת הכרה AVPU והפשטה לפי הצורך.', weight: 'medium', reasons: ['הערכה לא מלאה', 'ללא הפשטה מספקת'] }
+                    { id: 'c_4', text: 'הערכת הלם ומעקב.', weight: 'critical', reasons: ['לא נבדק דופק / מילוי קפילרי', 'ללא מעקב חוזר'] },
+                    { id: 'c_5', text: 'במידה והפצוע בהלם — השגת גישה ורידית.', weight: 'critical', specialOption: 'לא בהלם', reasons: ['קושי בקיבוע', 'בחירת וריד לא מתאים', 'עיכוב מיותר'] },
+                    { id: 'c_6', text: 'בדיקת הכרה AVPU והפשטה לפי הצורך.', weight: 'high', reasons: ['הערכה לא מלאה', 'ללא הפשטה מספקת'] }
+                ]
+            },
+            {
+                id: 'A',
+                title: 'נתיב אוויר',
+                actions: [
+                    { id: 'a_1', text: 'הערכת נתיב אוויר בפנייה לפצוע; פתיחת פה.', weight: 'medium', reasons: ['לא פתח פה לבדיקה', 'התרשמות חלקית'] },
+                    { id: 'a_2', text: 'סילוק הפרשות אם יש צורך.', weight: 'medium', specialOption: 'אין צורך', reasons: ['סילוק לא יסודי', 'עיכוב בביצוע'] },
+                    { id: 'a_3', text: 'שינוי מנח להושבה או בול עץ במידת הצורך.', weight: 'medium', specialOption: 'אין צורך', reasons: ['מנח לא בטיחותי', 'חוסר קיבוע ראש/צוואר'] },
+                    { id: 'a_4', text: 'במחוסר הכרה — פתיחת נתיב אוויר ושימוש באמצעי מתאים.', weight: 'high', reasons: ['שימוש לא תקין באמצעי (AW)', 'לא נשמר קיבוע / הטיית ראש'] }
                 ]
             },
             {
@@ -322,16 +384,29 @@
                 id: 'E',
                 title: 'סביבה, הפשטה ודיווח',
                 actions: [
-                    { id: 'e_1', text: 'השלמת הפשטה, אזורי מעבר והפיכה; איתור פציעות וטיפול בדימום.', weight: 'high', reasons: ['החמצת פציעה משנית', 'הפיכה חלקית'] },
-                    { id: 'e_2', text: 'מניעת היפותרמיה: כיסוי, חימום והעמסה לאלונקה.', weight: 'critical', reasons: ['כיסוי לא אטום / חלקי', 'עיכוב בכיסוי'] },
-                    { id: 'e_3', text: 'גישה ורידית אם לא נפתחה קודם.', weight: 'medium', specialOption: 'לא בתרגיל', reasons: ['עיכוב', 'קיבוע לא תקין'] },
-                    { id: 'e_4', text: 'וידוא נתיב אוויר בפצוע שאינו בהכרה מלאה.', weight: 'high', reasons: ['בדיקה שטחית'] },
-                    { id: 'e_5', text: 'וידוא פריקת הנשק.', weight: 'low', reasons: ['לא בוצע וידוא מלא'] },
-                    { id: 'e_6', text: 'סיכום ממצאים, דחיפות פינוי ותכנית טיפולית.', weight: 'medium', reasons: ['חוסר דיוק בממצאים', 'דחיפות לא תואמת'] },
-                    { id: 'e_7', text: 'דיווח מלא.', weight: 'medium', reasons: ['דיווח חלקי / מבולבל', 'השמטת מדדים חיוניים'] }
+                    { id: 'e_1', text: 'השלמת הפשטה, אזורי מעבר והפיכה; איתור פציעות וטיפול בדימום.', weight: 'critical', reasons: ['הפשטה לא מלאה', 'החמצת פציעה משנית'] },
+                    { id: 'e_2', text: 'מניעת היפותרמיה: כיסוי, חימום והעמסה לאלונקה.', weight: 'critical', reasons: ['לא כוסה כראוי', 'היעדר בידוד מהקרקע'] },
+                    { id: 'e_3', text: 'גישה ורידית אם לא נפתחה קודם.', weight: 'high', specialOption: 'לא בתרגיל', reasons: ['עיכוב מיותר', 'קיבוע לא תקין'] },
+                    { id: 'e_4', text: 'וידוא נתיב אוויר בפצוע שאינו בהכרה מלאה.', weight: 'high', specialOption: 'אין צורך', reasons: ['לא בוצע וידוא חוזר', 'נתיב אוויר לא יציב'] },
+                    { id: 'e_5', text: 'וידוא פריקת הנשק.', weight: 'low', reasons: ['לא בוצע וידוא'] },
+                    { id: 'e_6', text: 'סיכום ממצאים, דחיפות פינוי ותכנית טיפולית.', weight: 'medium', reasons: ['חיתוך מצב חסר', 'דחיפות לא מדויקת'] },
+                    { id: 'e_7', text: 'דיווח רפואי מלא.', weight: 'medium', reasons: ['דיווח חלקי / לא מסודר'] },
+                    { id: 'e_8', text: 'תיעוד ממצאים וטיפול בטופס 101.', weight: 'medium', reasons: ['טופס 101 חסר / לא מלא'] }
                 ]
             }
         ];
+
+        function getXcarePriority(stageId, actionId) {
+            if (actionId === 'x_6' || actionId === 'x_1' || actionId === 'x_3') return 1; // בטיחות, עליונות באש וחילוץ למחסה
+            if (actionId === 'x_4' || actionId === 'c_1') return 2; // עצירת דימום פורץ
+            if (actionId === 'c_2' || actionId === 'c_3' || actionId === 'e_1') return 3; // סריקת אזורי מעבר והפיכה
+            if (actionId === 'c_4' || actionId === 'c_5' || actionId === 'e_3') return 4; // הערכת הלם וגישה ורידית (RDCR)
+            if (actionId === 'e_2') return 5; // מניעת היפותרמיה (משולש המוות)
+            if (actionId === 'a_4' || actionId === 'a_1' || actionId === 'a_2' || actionId === 'a_3' || actionId === 'e_4') return 6; // נתיב אוויר שמרני
+            if (stageId === 'R') return 7; // חשיפת בית החזה והערכת נשימה
+            if (actionId === 'x_8' || actionId === 'x_7' || actionId === 'e_6' || actionId === 'e_7' || actionId === 'e_8') return 8; // דיווח, חיתוך מצב ותיעוד 101
+            return 9; // נצירה ופריקת נשק
+        }
 
         /* ---------- APP STATE ---------- */
         let schema = loadSchema();
@@ -502,8 +577,8 @@
                 stopEl.classList.remove('hidden');
                 const s = Math.floor(state.ivSeconds || 0);
                 textEl.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-                document.getElementById('btn-gauge-green').className = `w-6 h-6 rounded-full bg-emerald-500 border-2 transition ${state.ivGauge === 'green' ? 'border-slate-900 scale-110' : 'border-white opacity-70'}`;
-                document.getElementById('btn-gauge-orange').className = `w-6 h-6 rounded-full bg-orange-500 border-2 transition ${state.ivGauge === 'orange' ? 'border-slate-900 scale-110' : 'border-white opacity-70'}`;
+                document.getElementById('btn-gauge-green').className = `w-7 h-7 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center border-2 transition ${state.ivGauge === 'green' ? 'border-slate-900 scale-110' : 'border-white opacity-75'}`;
+                document.getElementById('btn-gauge-orange').className = `w-7 h-7 rounded-full bg-orange-500 text-white text-[9px] font-black flex items-center justify-center border-2 transition ${state.ivGauge === 'orange' ? 'border-slate-900 scale-110' : 'border-white opacity-75'}`;
             } else {
                 picker.classList.add('hidden');
                 textEl.classList.add('hidden');
@@ -593,11 +668,6 @@
         function setEvaluation(actionId, status, reasons = [], note = '') {
             state.evaluations[actionId] = { status, reasons, note };
             if (status === 'done' || status === 'partial') captureTqTimeIfNeeded(actionId);
-            const scores = calculateScores();
-            if (scores.totalActions > 0 && scores.totalEvaluated === scores.totalActions && state.mainRunning) {
-                pauseMainTimer();
-                showToast('כל הפעולות הוערכו — הטיימר נעצר', 1800);
-            }
             saveState();
             renderAll();
         }
@@ -607,27 +677,52 @@
             if (!act) return;
             activePartialActionId = actionId;
             document.getElementById('partial-action-title').textContent = act.text;
-            const list = document.getElementById('partial-reasons-list');
-            const reasons = act.reasons && act.reasons.length ? act.reasons : ['בוצע חלקית / לא מלא', 'ביצוע איטי מדי', 'חוסר דיוק טכני'];
-            list.innerHTML = reasons.map(r => `
-                <button onclick="pickPartialReason('${r.replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold transition">
-                    ${r}
-                </button>
+            const listEl = document.getElementById('partial-reasons-list');
+            const reasons = act.reasons && act.reasons.length ? act.reasons : ['בוצע באופן חלקי'];
+            listEl.innerHTML = reasons.map(r => `
+                <button onclick="selectPartialReason('${r.replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold transition">${r}</button>
             `).join('');
             openModal('modal-partial');
         }
 
-        function pickPartialReason(reason) {
+        function selectPartialReason(reason) {
             if (!activePartialActionId) return;
-            setEvaluation(activePartialActionId, 'partial', [reason]);
+            const id = activePartialActionId;
             activePartialActionId = null;
             closeModal('modal-partial');
+            setEvaluation(id, 'partial', [reason]);
         }
 
-        /* ---------- RENDERING ---------- */
+        /* ---------- RENDERING & THEME ---------- */
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+            try { localStorage.setItem('xcare_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        function findFirstIncompleteStageIdx() {
+            for (let i = 0; i < schema.length; i++) {
+                for (const act of schema[i].actions) {
+                    if (!state.evaluations[act.id]) return i;
+                }
+            }
+            return -1;
+        }
+
         function selectStage(idx) {
+            if (idx === 'summary') {
+                const incompleteIdx = findFirstIncompleteStageIdx();
+                if (incompleteIdx !== -1) {
+                    state.currentStageIdx = incompleteIdx;
+                    showToast(`יש להשלים את כל הפעולות בשלב ${schema[incompleteIdx].id} לפני הסיכום`, 2200);
+                    saveState();
+                    renderAll();
+                    return;
+                }
+                if (state.mainRunning) pauseMainTimer();
+            }
             state.currentStageIdx = idx;
-            if (idx === 'summary' && state.mainRunning) pauseMainTimer();
             saveState();
             renderAll();
         }
@@ -635,12 +730,14 @@
         function renderAll() {
             const scores = calculateScores();
 
-            // Bottom Progress Bar
+            // Bottom Progress Bar (Color matches active stage)
             document.getElementById('live-score-pct').textContent = `${scores.overallPct}%`;
-            document.getElementById('live-score-pts').textContent = `(${Math.round(scores.totalEarned)}/${scores.totalPossible})`;
             document.getElementById('live-eval-count').textContent = `${scores.totalEvaluated}/${scores.totalActions}`;
             const prog = scores.totalActions > 0 ? Math.round((scores.totalEvaluated / scores.totalActions) * 100) : 0;
-            document.getElementById('live-progress-bar').style.width = `${prog}%`;
+            const progBar = document.getElementById('live-progress-bar');
+            progBar.style.width = `${prog}%`;
+            const activeStageObj = (state.currentStageIdx !== 'summary' && schema[state.currentStageIdx]) ? schema[state.currentStageIdx] : null;
+            progBar.style.backgroundColor = activeStageObj ? getStageColor(activeStageObj.id).hex : '#4e342e';
 
             // Full-width Stage Tabs
             const tabsEl = document.getElementById('stage-tabs');
@@ -649,8 +746,9 @@
                 const isActive = state.currentStageIdx === idx;
                 const doneAll = st.active > 0 && st.evaluated === st.active;
                 const col = getStageColor(s.id);
+                const stateClass = isActive ? col.active : `stage-btn-inactive stage-${s.id} ${col.inactive}`;
                 return `
-                    <button onclick="selectStage(${idx})" class="flex-1 min-w-0 px-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition border ${isActive ? col.active : col.inactive}">
+                    <button onclick="selectStage(${idx})" class="flex-1 min-w-0 px-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition border ${stateClass}">
                         <span class="font-black text-sm">${s.id}</span>
                         ${doneAll ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-500'}"></span>` : ''}
                     </button>
@@ -659,8 +757,8 @@
 
             const isSummary = state.currentStageIdx === 'summary';
             tabsHTML += `
-                <button onclick="selectStage('summary')" class="flex-[1.35] min-w-0 px-1.5 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition border ${isSummary ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100'}">
-                    <span class="truncate">סיכום</span>
+                <button onclick="selectStage('summary')" class="summary-tab-btn flex-1 min-w-0 px-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center transition border ${isSummary ? 'bg-[#3e2723] text-white border-[#3e2723] shadow-sm' : 'bg-[#5d4037] text-white border-[#4e342e] hover:bg-[#4e342e]'}">
+                    <span class="truncate text-sm font-black">סיכום</span>
                 </button>
             `;
             tabsEl.innerHTML = tabsHTML;
@@ -671,13 +769,11 @@
             if (isSummary) {
                 stageView.classList.add('hidden');
                 summaryView.classList.remove('hidden');
-                document.getElementById('header-stage-label').textContent = 'סיכום התרגיל';
                 renderSummary(scores);
             } else {
                 stageView.classList.remove('hidden');
                 summaryView.classList.add('hidden');
                 const stage = schema[state.currentStageIdx] || schema[0];
-                document.getElementById('header-stage-label').textContent = `שלב ${stage.id} · ${stage.title}`;
                 renderStageActions(stage);
             }
 
@@ -787,10 +883,10 @@
                 `;
             }).join('');
 
-            // Top 3 Critical Improvements (PHTLS Priority)
-            const phtlsSorted = [...scores.issues].sort((a, b) => {
-                const pa = getPhtlsPriority(a.stageId, a.action.id);
-                const pb = getPhtlsPriority(b.stageId, b.action.id);
+            // Top 3 Critical Improvements (X-CARE 2026 Priority)
+            const xcareSorted = [...scores.issues].sort((a, b) => {
+                const pa = getXcarePriority(a.stageId, a.action.id);
+                const pb = getXcarePriority(b.stageId, b.action.id);
                 if (pa !== pb) return pa - pb;
                 const fa = a.eval.status === 'fail' ? 0 : 1;
                 const fb = b.eval.status === 'fail' ? 0 : 1;
@@ -802,7 +898,7 @@
             if (state.tqSeconds !== null && state.tqSeconds >= 25) {
                 topImprovements.push({ stageId: 'C', text: `חריגה בזמן (${formatTime(state.tqSeconds)}) בעצירת דימום/ח"ע (יעד < 25 שנ')` });
             }
-            for (const item of phtlsSorted) {
+            for (const item of xcareSorted) {
                 if (topImprovements.length >= 3) break;
                 const { reason, formattedAction } = formatIssueSentence(item);
                 topImprovements.push({ stageId: item.stageId, text: `${reason} ${formattedAction}` });
@@ -979,8 +1075,12 @@
                 const dx = e.changedTouches[0].screenX - touchStartX;
                 const dy = e.changedTouches[0].screenY - touchStartY;
                 if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-                if (dx > 0 && state.currentStageIdx < schema.length - 1) {
-                    selectStage(state.currentStageIdx + 1);
+                if (dx > 0) {
+                    if (state.currentStageIdx < schema.length - 1) {
+                        selectStage(state.currentStageIdx + 1);
+                    } else if (state.currentStageIdx === schema.length - 1) {
+                        selectStage('summary');
+                    }
                 } else if (dx < 0 && state.currentStageIdx > 0) {
                     selectStage(state.currentStageIdx - 1);
                 }
@@ -988,8 +1088,17 @@
         }
 
         window.onload = () => {
-            document.getElementById('input-exercise-name').value = state.exerciseName || '';
-            document.getElementById('input-date').value = state.date || '';
+            try {
+                if (localStorage.getItem('xcare_theme') === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('icon-moon').classList.add('hidden');
+                    document.getElementById('icon-sun').classList.remove('hidden');
+                }
+            } catch (e) {}
+            const exInput = document.getElementById('input-exercise-name');
+            const dateInput = document.getElementById('input-date');
+            if (exInput) exInput.value = state.exerciseName || '';
+            if (dateInput) dateInput.value = state.date || '';
             initSwipeNavigation();
             renderAll();
         };
