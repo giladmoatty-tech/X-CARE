@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>x-CARE | הערכת חובש</title>
-    <!-- iOS Home Screen Icon (White bg + X-CARE logo) -->
+    <!-- iOS Home Screen Icon (Generated dynamically as PNG for full iOS Safari support) -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="x-CARE">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23ffffff'/%3E%3Ctext x='90' y='100' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='32' letter-spacing='1'%3E%3Ctspan fill='%230f172a'%3EX%3C/tspan%3E%3Ctspan fill='%23dc2626'%3E-%3C/tspan%3E%3Ctspan fill='%230f172a'%3ECARE%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,37 +307,65 @@
 
     <script>
         /* ---------- CONSTANTS & PALETTE ---------- */
-        const STORAGE_KEY_SCHEMA = 'xcare_schema_v5';
+        const STORAGE_KEY_SCHEMA = 'xcare_schema_v6';
         const STORAGE_KEY_STATE = 'xcare_state_v5';
         const STORAGE_KEY_HISTORY = 'xcare_history_v5';
 
-        const WEIGHT_MAP = { critical: 12, high: 8, medium: 5, low: 3 };
+        // Generate real 180x180 PNG apple-touch-icon (iOS Safari ignores SVG data URIs)
+        (function setIosAppIcon() {
+            try {
+                const c = document.createElement('canvas');
+                c.width = 180;
+                c.height = 180;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 180, 180);
+                ctx.textBaseline = 'middle';
+                ctx.font = '900 34px Arial, sans-serif';
+                const p1 = 'X', p2 = '-', p3 = 'CARE';
+                const w1 = ctx.measureText(p1).width;
+                const w2 = ctx.measureText(p2).width;
+                const w3 = ctx.measureText(p3).width;
+                const totalW = w1 + w2 + w3 + 4;
+                let x = (180 - totalW) / 2;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(p1, x, 92);
+                x += w1 + 2;
+                ctx.fillStyle = '#dc2626';
+                ctx.fillText(p2, x, 92);
+                x += w2 + 2;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(p3, x, 92);
+                const link = document.getElementById('apple-touch-icon-link');
+                if (link) link.href = c.toDataURL('image/png');
+            } catch (e) {}
+        })();
 
-        const STAGE_COLORS = {
-            X: { hex: '#dc2626', active: 'bg-red-600 text-white border-red-600 shadow-sm', inactive: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100', badge: 'bg-red-600 text-white border-red-600', text: 'text-red-700' },
-            C: { hex: '#ea580c', active: 'bg-orange-600 text-white border-orange-600 shadow-sm', inactive: 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100', badge: 'bg-orange-600 text-white border-orange-600', text: 'text-orange-700' },
-            A: { hex: '#ca8a04', active: 'bg-yellow-500 text-slate-900 border-yellow-500 shadow-sm', inactive: 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100', badge: 'bg-yellow-500 text-slate-900 border-yellow-500', text: 'text-yellow-700' },
-            R: { hex: '#0d9488', active: 'bg-teal-600 text-white border-teal-600 shadow-sm', inactive: 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100', badge: 'bg-teal-600 text-white border-teal-600', text: 'text-teal-700' },
-            E: { hex: '#556b2f', active: 'bg-[#556b2f] text-white border-[#556b2f] shadow-sm', inactive: 'bg-[#f4f6ee] text-[#3f5023] border-[#c5d1a6] hover:bg-[#e6ecd6]', badge: 'bg-[#556b2f] text-white border-[#556b2f]', text: 'text-[#4a5d23]' }
-        };
+        const WEIGHT_MAP = { critical: 15, high: 10, medium: 5, low: 2 };
 
         function getStageColor(id) {
-            return STAGE_COLORS[id] || STAGE_COLORS.R;
+            const map = {
+                X: { hex: '#dc2626', active: 'bg-red-600 text-white border-red-600 shadow-sm', inactive: 'bg-white text-red-700 border-red-200 hover:bg-red-50', badge: 'bg-red-100 text-red-800' },
+                C: { hex: '#ea580c', active: 'bg-orange-600 text-white border-orange-600 shadow-sm', inactive: 'bg-white text-orange-700 border-orange-200 hover:bg-orange-50', badge: 'bg-orange-100 text-orange-800' },
+                A: { hex: '#ca8a04', active: 'bg-yellow-500 text-white border-yellow-500 shadow-sm', inactive: 'bg-white text-yellow-700 border-yellow-200 hover:bg-yellow-50', badge: 'bg-yellow-100 text-yellow-800' },
+                R: { hex: '#0d9488', active: 'bg-teal-600 text-white border-teal-600 shadow-sm', inactive: 'bg-white text-teal-700 border-teal-200 hover:bg-teal-50', badge: 'bg-teal-100 text-teal-800' },
+                E: { hex: '#4d6b23', active: 'bg-[#4d6b23] text-white border-[#4d6b23] shadow-sm', inactive: 'bg-white text-[#4d6b23] border-[#c5d4a8] hover:bg-[#f2f6ea]', badge: 'bg-[#e6eed6] text-[#3a5219]' }
+            };
+            return map[id] || map.X;
         }
 
-        /* ---------- DEFAULT X-CARE SCHEMA ---------- */
         const DEFAULT_SCHEMA = [
             {
                 id: 'X',
-                title: 'היחלצות ומענה ראשוני',
+                title: 'חילוץ ובטיחות',
                 actions: [
-                    { id: 'x_1', text: 'הכרזה על פצוע בקול והשגת עליונות באש.', weight: 'high', reasons: ['בוצעה הכרזה בלבד (ללא עליונות באש)', 'הושגה עליונות באש בלבד (ללא הכרזה)', 'קול חלש / חוסר תיאום צוותי', 'הפקרת גזרה'] },
-                    { id: 'x_3', text: 'הגעה למחסה ראשוני בחילוץ עצמי או בכוח שהוגדר לכך.', weight: 'high', reasons: ['מחסה לא מספק', 'התמהמהות ביציאה', 'חילוץ לא בטוח'] },
-                    { id: 'x_4', text: 'עצירת דימום פורץ בלחץ עקיף, עצמאית או על ידי לוחם סמוך.', weight: 'critical', hasTqTimer: true, reasons: ['המקל לא סובב עד הסוף', 'לא נרשמה שעה', 'מיקום לא אידיאלי', 'הידוק לא מספיק / דימום ממשיך'] },
-                    { id: 'x_5', text: 'נצירה ובמידת האפשר פריקת הנשק.', weight: 'low', reasons: ['בוצעה נצירה בלבד', 'הושמט חלק מהתהליך'] },
-                    { id: 'x_6', text: 'הגעה לסביבה מאובטחת / בטוחה.', weight: 'critical', reasons: ['חשיפה לאיום', 'חוסר בידוד סביבתי'] },
-                    { id: 'x_7', text: 'התרשמות מהירה: מנגנון, בחינה חזותית, פנייה לפצוע ודחיפות.', weight: 'medium', reasons: ['לא בירר מנגנון פציעה', 'ללא פנייה מילולית לפצוע', 'הערכת דחיפות לא מדויקת'] },
-                    { id: 'x_8', text: 'דיווח אג"מי: מיקום, הזדהות, אירוע, מספר פצועים ודחיפות.', weight: 'medium', reasons: ['דיווח חסר מיקום מדויק', 'לא דווחה דחיפות / מס\' פצועים', 'דיווח לא ברור'] }
+                    { id: 'x_1', text: 'הכרזה בשטח ובקשר על פצוע בכוח והשגת עליונות באש.', weight: 'critical', reasons: ['לא הוכרז בקול/בקשר', 'לא הושגה עליונות באש', 'בוצע רק אחד משני השלבים'] },
+                    { id: 'x_3', text: 'הגעה למחסה ראשוני בחילוץ עצמי או בכוח שהוגדר לכך.', weight: 'critical', reasons: ['מחסה לא מספק', 'חשיפה מיותרת לאש'] },
+                    { id: 'x_4', text: 'עצירת דימום פורץ עצמאית או ע"י לוחם/מטפל סמוך.', weight: 'critical', hasTqTimer: true, reasons: ['המקל לא סובב עד הסוף', 'מיקום לא אידיאלי', 'עיכוב בעצירת דימום'] },
+                    { id: 'x_5', text: 'נצירת נשק הפצוע.', weight: 'low', reasons: ['הנשק לא ננצר'] },
+                    { id: 'x_6', text: 'הגעה לסביבה מאובטחת/בטוחה.', weight: 'critical', reasons: ['אבטחה היקפית חסרה', 'המרחב אינו בטוח'] },
+                    { id: 'x_7', text: 'התרשמות ראשונית מהירה.', weight: 'medium', reasons: ['הערכה חלקית בלבד'] },
+                    { id: 'x_8', text: 'דיווח אגמי — פניה, הזדהות, תיאור, מיקום, מס\' פצועים ודחיפות.', weight: 'medium', reasons: ['דיווח חלקי / לא מסודר'] }
                 ]
             },
             {
@@ -350,16 +378,6 @@
                     { id: 'c_4', text: 'הערכת הלם ומעקב.', weight: 'critical', reasons: ['לא נבדק דופק / מילוי קפילרי', 'ללא מעקב חוזר'] },
                     { id: 'c_5', text: 'במידה והפצוע בהלם — השגת גישה ורידית.', weight: 'critical', specialOption: 'לא בהלם', reasons: ['קושי בקיבוע', 'בחירת וריד לא מתאים', 'עיכוב מיותר'] },
                     { id: 'c_6', text: 'בדיקת הכרה AVPU והפשטה לפי הצורך.', weight: 'high', reasons: ['הערכה לא מלאה', 'ללא הפשטה מספקת'] }
-                ]
-            },
-            {
-                id: 'A',
-                title: 'נתיב אוויר',
-                actions: [
-                    { id: 'a_1', text: 'הערכת נתיב אוויר בפנייה לפצוע; פתיחת פה.', weight: 'medium', reasons: ['לא פתח פה לבדיקה', 'התרשמות חלקית'] },
-                    { id: 'a_2', text: 'סילוק הפרשות אם יש צורך.', weight: 'medium', specialOption: 'אין צורך', reasons: ['סילוק לא יסודי', 'עיכוב בביצוע'] },
-                    { id: 'a_3', text: 'שינוי מנח להושבה או בול עץ במידת הצורך.', weight: 'medium', specialOption: 'אין צורך', reasons: ['מנח לא בטיחותי', 'חוסר קיבוע ראש/צוואר'] },
-                    { id: 'a_4', text: 'במחוסר הכרה — פתיחת נתיב אוויר ושימוש באמצעי מתאים.', weight: 'high', reasons: ['שימוש לא תקין באמצעי (AW)', 'לא נשמר קיבוע / הטיית ראש'] }
                 ]
             },
             {
